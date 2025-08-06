@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>📝 My To-Do List</title>
+  <link rel="stylesheet" href="/style.css" />
+  <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;700&display=swap" rel="stylesheet" />
+</head>
+<body>
+  <div class="container">
+    <h1>📝 My To-Do List</h1>
+
+    <form action="/add" method="POST" class="task-form">
+      <input type="text" name="title" placeholder="Task Title" required />
+      <input type="text" name="description" placeholder="Description" />
+      <select name="category">
+        <option>Work</option>
+        <option>Personal</option>
+        <option>School</option>
+      </select>
+      <input type="date" name="dueDate" />
+      <select name="priority">
+        <option>Low</option>
+        <option selected>Medium</option>
+        <option>High</option>
+      </select>
+      <button type="submit">Add Task ➕</button>
+    </form>
+
+    <ul class="task-list">
+      <% tasks.forEach(task => { %>
+        <li class="task <%= task.isCompleted ? 'done' : '' %>">
+          <div class="task-header">
+            <strong><%= task.title %></strong>
+            <span class="badge <%= task.priority.toLowerCase() %>"><%= task.priority %></span>
+          </div>
+          <div class="task-meta">
+            <span class="category">📂 <%= task.category %></span>
+            <% if (task.dueDate) { %>
+              <span class="due">📅 <%= task.dueDate.toDateString() %></span>
+            <% } %>
+          </div>
+          <p><%= task.description %></p>
+          <div class="task-actions">
+            <form action="/complete/<%= task._id %>" method="POST">
+              <button title="Mark as Done">✅</button>
+            </form>
+            <form action="/delete/<%= task._id %>" method="POST">
+              <button title="Delete">❌</button>
+            </form>
+          </div>
+        </li>
+      <% }) %>
+    </ul>
+  </div>
+</body>
+</html>
